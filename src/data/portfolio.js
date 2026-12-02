@@ -13,6 +13,6 @@ export const profile = {
   resumePdf: `${A}Kaviyazhini_Resume.pdf`,
   portrait: {
     src: `${A}pic.png`,
-    alt: 'Portrait of Kaviyazhini',
+    alt: 'Kaviyazhini M, fashion designer from Tamil Nadu',
   },
 };

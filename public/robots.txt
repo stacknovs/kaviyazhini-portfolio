@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stacknovs.github.io/kaviyazhini-portfolio/sitemap.xml
