@@ -12,12 +12,11 @@ const CONTACT = {
   name: 'KAVIYAZHINI',
   role: 'Fashion Designer',
   location: 'Coimbatore, Tamil Nadu, India',
-  intro: "Available for freelance work: bridal wear, traditional outfits or a custom design. Let's bring your idea to life.",
-  linkedin: 'https://www.linkedin.com/in/your-profile',
+  //intro: "Available for freelance work: bridal wear, traditional outfits or a custom design. Let's bring your idea to life.",
+  linkedin: 'https://www.linkedin.com/in/kaviyazhini-m/',
   github: 'https://github.com/stacknovs',
-  instagram: 'https://www.instagram.com/your_handle',
-  email: 'kaviyazhini.m@example.com',
-  whatsapp: '', // country code + number, digits only e.g. '91XXXXXXXXXX'
+  instagram: 'https://www.instagram.com/empty_soul_kys?gwpx=MWpjMmp5eG1obmJydw==',
+  email: 'yazhinikavi807@gmail.com',
 };
 
 function buildChannels(c) {
@@ -26,8 +25,6 @@ function buildChannels(c) {
   if (c.github) list.push({ label: 'GitHub', href: c.github, cursor: 'link' });
   if (c.instagram) list.push({ label: 'Instagram', href: c.instagram, cursor: 'link' });
   if (c.email) list.push({ label: 'Email', href: `mailto:${c.email}?subject=${encodeURIComponent('Design enquiry')}`, cursor: 'link' });
-  if (c.phone) list.push({ label: 'Call', href: `tel:${c.phone}`, cursor: 'link' });
-  if (c.whatsapp) list.push({ label: 'WhatsApp', href: `https://wa.me/${c.whatsapp.replace(/\D/g, '')}`, cursor: 'link' });
   return list;
 }
 

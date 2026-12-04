@@ -9,8 +9,8 @@ import { EASE, Magnetic, SectionHeading } from './fx';
 /* ------------------------------------------------------------------ */
 const STORY = {
   name: 'Kaviyazhini M',
-  email: 'kaviyazhini@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/your-profile',
+  email: 'yazhinikavi807@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/kaviyazhini-m/',
   github: 'https://github.com/stacknovs',
   education: [
     { school: 'DreamZone Institute', place: '', period: '2023–2024', degree: 'Diploma in Fashion Designing' },
@@ -20,7 +20,7 @@ const STORY = {
     {
       company: 'Freelance (Work from Home)',
       role: 'Fashion Designer',
-      period: 'Present',
+      period: 'DEC 2025 - PRESENT',
       points: [
         'Attend bridal customers and understand their design requirements.',
         'Handle customer orders and coordinate order details.',
@@ -32,7 +32,7 @@ const STORY = {
     {
       company: 'Lans Bridal Couture, Coimbatore',
       role: 'Fashion Designer',
-      period: '1 Year',
+      period: 'SEP 2024 - NOV 2025',
       points: [
         'Attended bridal customers and understood their design requirements.',
         'Handled customer orders and coordinated order details.',
@@ -45,8 +45,14 @@ const STORY = {
   projects: [
     {
       title: 'Cinnamon – A Traditional Wear Collection',
-      year: 'Traditional Wear',
-      detail: 'Inspired by cinnamon stick colours & mandala art · Aari work, fabric painting',
+      year: '2024–2025',
+      detail: 'Traditional wear inspired by cinnamon stick colours & mandala art · Aari work, fabric painting',
+    },
+    {
+      title: 'Freelance Works',
+      year: '2025–2026',
+      detail: 'Creative work done as a freelancer',
+      points: ['Art works', 'Dress art and dress designing', 'Aari work', 'Embroidery work', 'Pencil art'],
     },
   ],
   skills: [
@@ -57,11 +63,11 @@ const STORY = {
   interests: ['Traditional Wear', 'Bridal Wear', 'Fabric Painting', 'Mandala Art', 'Garment Draping', 'Creative Outfit Development'],
   certifications: ['Diploma in Fashion Designing – DreamZone Institute'],
   objective:
-    'To grow as a professional fashion designer by developing creative, unique and thoughtfully designed garments while continuously improving my skills in fashion design, textile art and garment construction.',
+    'To grow as a creative and skilled Fashion Designer by conceptualizing and developing unique, elegant and innovative garment designs. Passionate about exploring textile art, experimenting with fabrics and techniques, and continuously enhancing skills in fashion illustration, embroidery and garment construction.',
   stats: [
-    { v: '1', k: 'Year Exp.' },
-    { v: '10', k: 'Skills' },
-    { v: '1', k: 'Collection' },
+    { v: '2+', k: 'Year Exp.' },
+    { v: '10+', k: 'Skills' },
+    { v: '2', k: 'Collection' },
   ],
   downloadName: 'Kaviyazhini_Resume.pdf',
 };
@@ -184,7 +190,7 @@ export function ResumeSheet() {
 
           <H>Work Experience</H>
           {STORY.experience.map((x) => (
-            <div key={x.company}>
+            <div key={x.company} className="mb-8 last:mb-0">
               <div className="flex flex-wrap justify-between gap-x-3">
                 <p className="text-sm font-semibold text-bone">
                   {x.company} — {x.role}
@@ -204,12 +210,22 @@ export function ResumeSheet() {
 
           <H>Projects</H>
           {STORY.projects.map((p) => (
-            <div key={p.title} className="mb-3">
+            <div key={p.title} className="mb-6 last:mb-0">
               <div className="flex flex-wrap justify-between gap-x-3">
                 <p className="text-sm font-semibold text-bone">{p.title}</p>
                 <p className="text-xs text-smoke">{p.year}</p>
               </div>
               <p className="text-xs text-mist">{p.detail}</p>
+              {p.points && (
+                <ul className="mt-2 space-y-1.5">
+                  {p.points.map((pt) => (
+                    <li key={pt} className="flex gap-2 text-xs leading-relaxed text-mist">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

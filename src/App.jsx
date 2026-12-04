@@ -23,15 +23,6 @@ const ORDER = ['about', 'picks', 'skills', 'story', 'originals', 'moments'];
 
 // The intro plays every time the site loads: first open, refresh, and logo click (which reloads the page).
 
-// Search-engine crawlers skip the intro so they see the real page content straight away.
-function isCrawler() {
-  try {
-    return /bot|crawl|spider|slurp|lighthouse|pagespeed|headless/i.test(navigator.userAgent);
-  } catch {
-    return false;
-  }
-}
-
 export default function App() {
   return (
     <SmoothScrollProvider>
@@ -41,9 +32,8 @@ export default function App() {
 }
 
 function Series() {
-  const [intro, setIntro] = useState(() => !isCrawler());
+  const [intro, setIntro] = useState(true);
   const [resumeOpen, setResumeOpen] = useState(false);
-  
 
   const finishIntro = useCallback(() => {
     window.scrollTo(0, 0);
