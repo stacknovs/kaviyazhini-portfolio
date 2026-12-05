@@ -11,10 +11,10 @@ import { EASE, Magnetic, Particles } from './fx';
 const HERO = {
   name: 'KAVIYAZHINI',
   badge: 'FD',
-  meta: ['1+ Year Experience', 'Freelance Fashion Designer', 'Coimbatore, Tamil Nadu'],
+  meta: ['2+ Year Experience', 'Freelance Fashion Designer', 'Coimbatore, Tamil Nadu'],
   tagline: ['Fashion Designer', 'Bridal Wear', 'Creative Design'],
   intro:
-    'Creative fashion designer with a commerce background and professional training in fashion design. Passionate about traditional wear, fabric painting and draping, bringing creative ideas to life through clothing.',
+    'Creative Fashion Designer with a commerce background and professional training in fashion design. Skilled in traditional wear, fabric painting, draping, pattern making, and garment construction, with a passion for transforming creative concepts into unique, elegant, and thoughtfully crafted garments.',
   chips: [
     { text: 'Cinnamon Collection', sub: 'Traditional wear', pos: 'left-[2%] top-[30%]', depth: 1 },
     { text: 'Lans Bridal Couture', sub: 'Fashion designer', pos: 'right-[0%] top-[18%]', depth: -1 },
@@ -114,6 +114,8 @@ export default function Hero({ onResume }) {
             srcSet={profile.portrait.srcSet}
             sizes="(max-width: 1024px) 100vw, 54vw"
             alt="Portrait of Kaviyazhini"
+            fetchpriority="high"
+            decoding="async"
             className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
           />
           {/* crimson rim light on the image edge */}

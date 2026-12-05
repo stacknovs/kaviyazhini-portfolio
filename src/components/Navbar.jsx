@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { SeriesMark } from './Poster';
@@ -26,12 +26,23 @@ export default function Navbar() {
   const [active, setActive] = useState('top');
   const { scrollTo } = useSmoothScroll();
 
+ const anchor = useRef(0);
   useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setSolid(y > 40);
-    // Hide-on-scroll only on phones; desktop / laptop / tablet navbar stays fixed.
     const phone = window.innerWidth < 768;
-    setHidden(phone && y > 400 && y > prev && !mobileNav);
+    if (!phone || mobileNav || y < 400) {
+      setHidden(false);
+      anchor.current = y;
+      return;
+    }
+    const diff = y - anchor.current;
+    if (diff > 12) {
+      setHidden(true);
+      anchor.current = y;
+    } else if (diff < -12) {
+      setHidden(false);
+      anchor.current = y;
+    }
   });
 
   useEffect(() => {
@@ -61,8 +72,8 @@ export default function Navbar() {
   };
 
   const go = (id) => {
-    setMobileNav(false);
-    scrollTo(`#${id}`, { offset: id === 'top' ? 0 : -64 });
+    const headerH = window.innerWidth >= 768 ? 72 : 64;
+    scrollTo(`#${id}`, { offset: id === 'top' ? 0 : -headerH });
   };
 
   return (

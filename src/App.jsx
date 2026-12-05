@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import { SmoothScrollProvider } from './hooks/smoothScroll';
+import { SmoothScrollProvider, useScrollLock, useSmoothScroll } from './hooks/smoothScroll';
 import CustomCursor from './components/CustomCursor';
 import OpeningSequence from './components/OpeningSequence';
 import Navbar from './components/Navbar';
@@ -21,7 +21,14 @@ const ResumeModal = lazy(() => import('./components/ResumeModal'));
 // Page order: About, Skills (Top Picks + Skills), Experience (story), Projects, Services (moments).
 const ORDER = ['about', 'picks', 'skills', 'story', 'originals', 'moments'];
 
-// The intro plays every time the site loads: first open, refresh, and logo click (which reloads the page).
+// Search-engine crawlers skip the intro so they see the real page content straight away.
+function isCrawler() {
+  try {
+    return /bot|crawl|spider|slurp|lighthouse|pagespeed|headless/i.test(navigator.userAgent);
+  } catch {
+    return false;
+  }
+}
 
 export default function App() {
   return (
@@ -32,13 +39,21 @@ export default function App() {
 }
 
 function Series() {
-  const [intro, setIntro] = useState(true);
+  const { scrollTo } = useSmoothScroll();
+  const [intro, setIntro] = useState(() => !isCrawler());
+  const [siteReady, setSiteReady] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
 
+  // Page scroll stays locked while the intro is on screen.
+  useScrollLock(intro);
+
+  // The site mounts a little before the intro ends, so the heavy work happens while the intro is still.
+  const revealSite = useCallback(() => setSiteReady(true), []);
   const finishIntro = useCallback(() => {
-    window.scrollTo(0, 0);
+    setSiteReady(true);
     setIntro(false);
-  }, []);
+    scrollTo(0, { offset: 0, immediate: true });
+  }, [scrollTo]);
   const closeResume = useCallback(() => setResumeOpen(false), []);
 
   const sections = {
@@ -55,17 +70,16 @@ function Series() {
       <div className="grain" aria-hidden />
       <CustomCursor />
 
-      <AnimatePresence>{intro && <OpeningSequence key="opening" onDone={finishIntro} />}</AnimatePresence>
+      {intro && <OpeningSequence onReveal={revealSite} onDone={finishIntro} />}
 
-      {/* The site mounts only after the intro, so the Hero entrance animation plays right after it. */}
-      {!intro && (
+      {(siteReady || !intro) && (
         <>
           {/* Navbar must stay OUTSIDE the animated wrapper below. Its blur filter would break position: fixed. */}
           <Navbar />
 
           <motion.div
-            initial={{ opacity: 0, scale: 1.03, filter: 'blur(10px)' }}
-            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: EASE }}
           >
             <main>

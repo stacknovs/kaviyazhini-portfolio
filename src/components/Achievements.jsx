@@ -12,38 +12,46 @@ const SERVICES = [
     id: 'neckline-patterns',
     laurel: 'Design',
     title: 'Neckline & Patterns',
-    org: 'Created for your design',
-    detail: 'Creating necklines and patterns for the outfit you have in mind.',
+    org: 'Made for your design',
+    detail: 'Custom necklines and patterns, created for the outfit you have in mind.',
   },
   {
     id: 'fabric-choice',
     laurel: 'Material',
     title: 'Fabric Choice',
     org: 'Guidance',
-    detail: 'Helping you choose the right fabric for the dress.',
+    detail: 'Help choosing the right fabric for your dress, so it suits the design you want.',
   },
   {
     id: 'dress-detailing',
     laurel: 'Collection',
     title: 'Dress Detailing',
-    org: 'Brand collections',
-    detail: 'Planning what can be done on the dress and what makes it work as a brand collection.',
+    org: 'For brand collections',
+    detail: 'Ideas on what can be done on the dress, and how it can work as part of a brand collection.',
   },
   {
     id: 'pattern-sheets',
     laurel: 'Technical',
     title: 'Pattern Sheets',
     org: 'For brands',
-    detail: 'Some brands ask for pattern sheets. I prepare the pattern sheet separately and hand it over.',
+    detail: 'Need a pattern sheet for your brand? I prepare it separately and hand it over.',
   },
   {
     id: 'custom-sizing',
     laurel: 'Fit',
     title: 'Custom Sizing',
-    org: 'To your size',
+    org: 'To your measurements',
     detail: 'Outfits made to the size you specify.',
   },
+  {
+    id: 'hand-work',
+    laurel: 'Craft',
+    title: 'Aari & Embroidery',
+    org: 'Hand work',
+    detail: 'Detailed Aari and embroidery work to bring your design to life.',
+  },
 ];
+
 
 function Laurel({ side }) {
   return (
@@ -62,7 +70,7 @@ export default function Achievements() {
     <>
       <SectionHeading kicker="What I offer" title="My Services" />
 
-      <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [perspective:1400px]">
+      <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 [perspective:1400px]">
         {SERVICES.map((a, i) => (
           <motion.div
             key={a.id}
@@ -98,10 +106,10 @@ export default function Achievements() {
         viewport={{ once: true, margin: '-10% 0px' }}
         transition={{ duration: 0.9, ease: EASE }}
       >
-        <p className="max-w-3xl font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] italic leading-tight text-bone">Every service is tailored to your requirement.</p>
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mist">
-          Share what you need, and I will complete it as per your requirements.
-        </p>
+        <p className="max-w-3xl font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] italic leading-tight text-bone">Every order is made around your requirement.</p>
+<p className="mt-4 max-w-xl text-[15px] leading-relaxed text-mist">
+  Tell me what you need, and I'll take care of the rest.
+</p>
         <button
           type="button"
           onClick={() => scrollTo('#contact', { offset: -64 })}

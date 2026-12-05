@@ -9,17 +9,17 @@ const ABOUT = {
   role: 'Fashion Designer',
   displayName: 'KAVIYAZHINI',
   quote:
-    'A creative fashion designer with a commerce background and professional training in fashion design, passionate about traditional wear, fabric painting and draping, and bringing ideas to life through clothing.',
+    'A creative Fashion Designer with a commerce background and professional training in fashion design, specializing in traditional wear, fabric painting, draping, and garment construction. Passionate about transforming creative ideas into unique designs while combining traditional craftsmanship with contemporary aesthetics.',
   author: 'Kaviyazhini M',
   facts: [
-    { k: 'Experience', v: 'Fashion Designer', s: '1 Year at Lans Bridal Couture · Now freelancing' },
+    { k: 'Experience', v: 'Fashion Designer', s: '1+ Year at Lans Bridal Couture · 1+ Year as a Freelance Fashion Designer ' },
     { k: 'Training', v: 'Diploma in Fashion Designing', s: 'DreamZone Institute · 2023–2024' },
-    { k: 'Degree', v: 'B.Com – Cooperation', s: 'Velalar College for Women' },
+    { k: 'Degree', v: 'B.Com – Co-operation', s: 'Vellalar College for Women · 2020–2023' },
     { k: 'Based in', v: 'Coimbatore, Tamil Nadu', s: 'India' },
   ],
   interests: ['Traditional Wear', 'Bridal Wear', 'Fabric Painting', 'Mandala Art', 'Garment Draping', 'Creative Outfit Development'],
   objective:
-    'To grow as a professional fashion designer by developing creative, unique and thoughtfully designed garments while continuously improving my skills in fashion design, textile art and garment construction.',
+    'To build a successful career as a Fashion Designer by creating innovative, elegant, and thoughtfully designed garments while continuously enhancing my expertise in fashion design, textile art, pattern making, and garment construction. Eager to contribute creativity, technical skills, and attention to detail to deliver designs that blend traditional craftsmanship with contemporary fashion trends.',
 };
 
 export default function About() {
@@ -40,8 +40,11 @@ export default function About() {
               <div className="absolute inset-0 opacity-50 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />
               <img
                 src={profile.portrait.src}
+                srcSet={profile.portrait.srcSet}
+                sizes="(max-width: 1024px) 90vw, 40vw"
                 alt={profile.portrait.alt}
                 loading="lazy"
+                decoding="async"
                 className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />

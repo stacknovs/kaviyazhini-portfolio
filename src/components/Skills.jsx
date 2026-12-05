@@ -73,7 +73,7 @@ export default function Skills() {
       <SectionHeading
         kicker="What I Do"
         title="My Skill Universe"
-        aside={<p className="max-w-xs text-sm text-mist">Hover or tap a skill to see where it shows up in my work.</p>}
+        // aside={<p className="max-w-xs text-sm text-mist">Hover or tap a skill to see where it shows up in my work.</p>}
       />
 
       <div className="gutter grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">

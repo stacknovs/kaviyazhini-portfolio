@@ -1,147 +1,209 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useReducedMotionPref } from '../hooks/useMedia';
 
-/* ------------------------------------------------------------------ */
-/* INTRO — plays every time the site loads.                           */
-/* Edit the texts below. Set TOP_TEXT or BOTTOM_TEXT to '' to hide it. */
-/* Timings are in milliseconds.                                        */
-/* ------------------------------------------------------------------ */
 const TOP_TEXT = 'KAVIYAZHINI';
-const WORD = 'PORTFOLIO';
-const BOTTOM_TEXT = '';
-const ZOOM_AT = 3300; // everything flies toward the camera
-const DONE_AT = 4200; // main portfolio opens
+const MAIN_TEXT = 'PORTFOLIO';
+const BOTTOM_TEXT = 'CREATIVE DESIGN · PERSONAL PORTFOLIO';
 
-const RIBBONS = [
-  { top: '36%', delay: 1.45 },
-  { top: '50%', delay: 1.6 },
-  { top: '64%', delay: 1.75 },
-];
+/* Timings (ms) — counted from the moment the font is ready. */
+const REVEAL_AT = 2700; // site mounts behind the intro (everything on screen is still by now)
+const EXIT_START = 3200; // title pushes toward the camera + fades
+const FADE_START = 3500; // black overlay fades away
+const INTRO_DURATION = 4050; // intro removed
+const EXIT_SCALE = 2.4; // zoom amount (a big number looks cinematic but costs smoothness)
 
-export default function OpeningSequence({ onDone }) {
+const letterVariants = {
+  hidden: { opacity: 0, y: 24, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+export default function OpeningSequence({ onReveal, onDone }) {
   const reduced = useReducedMotionPref();
-  const [phase, setPhase] = useState('in');
 
+  const [ready, setReady] = useState(false); // display font loaded
+  const [exiting, setExiting] = useState(false);
+  const [fading, setFading] = useState(false);
+
+  const finishedRef = useRef(false);
+  const onDoneRef = useRef(onDone);
+  const onRevealRef = useRef(onReveal);
+
+  useEffect(() => {
+    onDoneRef.current = onDone;
+    onRevealRef.current = onReveal;
+  }, [onDone, onReveal]);
+
+  // Prevent duplicate completion
+  const finish = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    onDoneRef.current?.();
+  }, []);
+
+  // Wait for the heading font so the text never swaps (and jumps) while it is animating.
+  useEffect(() => {
+    let alive = true;
+    const go = () => {
+      if (alive) setReady(true);
+    };
+    const fallback = window.setTimeout(go, 1200);
+    const load = document.fonts?.load ? document.fonts.load('120px "Bebas Neue"') : Promise.resolve();
+    load.then(go, go);
+    return () => {
+      alive = false;
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
+  // INTRO TIMING
   useEffect(() => {
     if (reduced) {
-      onDone();
+      finish();
       return undefined;
     }
-    const zoom = window.setTimeout(() => setPhase('out'), ZOOM_AT);
-    const done = window.setTimeout(onDone, DONE_AT);
-    return () => {
-      window.clearTimeout(zoom);
-      window.clearTimeout(done);
-    };
-  }, [reduced, onDone]);
+    if (!ready) return undefined;
 
+    const timers = [
+      window.setTimeout(() => onRevealRef.current?.(), REVEAL_AT),
+      window.setTimeout(() => setExiting(true), EXIT_START),
+      window.setTimeout(() => setFading(true), FADE_START),
+      window.setTimeout(finish, INTRO_DURATION),
+    ];
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [reduced, ready, finish]);
+
+  // KEYBOARD SKIP
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') onDone();
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        finish();
+      }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onDone]);
-
-  const out = phase === 'out';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [finish]);
 
   return (
-    <motion.div
+    <div
       className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-black"
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      style={{ opacity: fading ? 0 : 1, transition: 'opacity 0.5s ease' }}
+      onClick={finish} // tap / click anywhere to skip
       role="dialog"
-      aria-label="Portfolio intro"
+      aria-modal="true"
+      aria-label="Kaviyazhini portfolio introduction"
     >
-      {/* crimson glow behind the word */}
-      <motion.div
-        aria-hidden
-        className="absolute inset-0"
-        style={{ background: 'radial-gradient(55% 45% at 50% 50%, rgba(229,19,43,0.30), transparent 70%)' }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: out ? 0 : 1 }}
-        transition={{ duration: 1.2, delay: out ? 0 : 0.9 }}
+      {/* BACKGROUND CRIMSON ATMOSPHERE (static, no animation) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 48%, rgba(130,0,22,0.24) 0%, rgba(55,0,10,0.12) 35%, transparent 72%)',
+        }}
       />
 
-      {/* light ribbons sweeping across */}
-      {RIBBONS.map((r) => (
-        <motion.span
-          key={r.top}
-          aria-hidden
-          className="absolute left-0 h-px w-full origin-left bg-gradient-to-r from-transparent via-crimson-2 to-transparent"
-          style={{ top: r.top }}
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: [0, 1, 1], opacity: [0, 1, 0] }}
-          transition={{ duration: 1.4, delay: r.delay, times: [0, 0.5, 1], ease: 'easeOut' }}
-        />
-      ))}
+      {/* SECONDARY RED GLOW (static) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: 'radial-gradient(ellipse, rgba(180,0,30,0.13), transparent 70%)' }}
+      />
 
-      {/* everything below zooms out together at the end */}
-      <motion.div
-        className="relative z-10 flex flex-col items-center px-4 text-center"
-        initial={{ scale: 1, opacity: 1 }}
-        animate={out ? { scale: 12, opacity: 0, filter: 'blur(14px)' } : { scale: 1, opacity: 1, filter: 'blur(0px)' }}
-        transition={out ? { duration: 0.9, ease: [0.7, 0, 0.84, 0] } : { duration: 0 }}
-      >
-        {TOP_TEXT && (
-          <motion.p
-            className="mb-4 font-sans text-[11px] font-semibold uppercase tracking-[0.5em] text-mist sm:text-sm sm:tracking-[0.7em]"
-            initial={{ opacity: 0, y: -14, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      {ready && (
+        <>
+          {/* CINEMATIC RED LIGHT BEAM */}
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-1/2 h-[2px] w-full"
+            style={{
+              background:
+                'linear-gradient(90deg, transparent 0%, rgba(229,19,43,0.15) 25%, #e5132b 50%, rgba(229,19,43,0.15) 75%, transparent 100%)',
+              boxShadow: '0 0 24px rgba(229,19,43,0.75)',
+              transformOrigin: 'center',
+            }}
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: [0, 1, 1, 0], opacity: [0, 1, 0.7, 0] }}
+            transition={{ duration: 1.7, delay: 0.2, times: [0, 0.45, 0.75, 1], ease: 'easeInOut' }}
+          />
+
+          {/* TITLE GROUP: one layer, pushed toward the camera at the end with a CSS transition */}
+          <div
+            className="relative z-10 flex flex-col items-center px-4 text-center"
+            style={{
+              transformOrigin: 'center center',
+              willChange: 'transform, opacity',
+              transition: 'transform 0.7s cubic-bezier(0.7, 0, 0.84, 0), opacity 0.7s ease-in',
+              transform: exiting ? `scale(${EXIT_SCALE})` : 'scale(1)',
+              opacity: exiting ? 0 : 1,
+            }}
           >
-            {TOP_TEXT}
-          </motion.p>
-        )}
-
-        <h1
-          aria-label={WORD}
-          className="flex font-display leading-none text-bone [text-shadow:0_0_40px_rgba(229,19,43,0.55)]"
-          style={{ fontSize: 'clamp(3rem, 13vw, 11rem)', letterSpacing: '0.06em' }}
-        >
-          {WORD.split('').map((ch, i) => (
-            <motion.span
-              key={`${ch}-${i}`}
-              aria-hidden
-              className="inline-block origin-bottom"
-              initial={{ opacity: 0, y: 40, scaleY: 1.8, filter: 'blur(14px)' }}
-              animate={{ opacity: 1, y: 0, scaleY: 1, filter: 'blur(0px)' }}
-              transition={{ duration: 0.8, delay: 0.45 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+            {/* TOP BRAND NAME */}
+            <motion.p
+              className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.65em] sm:text-base sm:tracking-[0.85em]"
+              style={{ color: '#c5aeb1' }}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
-              {ch}
-            </motion.span>
-          ))}
-        </h1>
+              {TOP_TEXT}
+            </motion.p>
 
-        {/* red underline */}
-        <motion.div
-          aria-hidden
-          className="mt-4 h-[3px] w-[min(60vw,640px)] origin-left rounded bg-crimson shadow-[0_0_24px_rgba(229,19,43,0.8)]"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.9, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
-        />
+            {/* PORTFOLIO */}
+            <motion.h1
+              aria-label={MAIN_TEXT}
+              className="flex whitespace-nowrap font-display leading-none text-bone"
+              style={{ fontSize: 'clamp(4.5rem, 18vw, 15rem)', letterSpacing: '0.065em' }}
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: {},
+                visible: { transition: { delayChildren: 1.0, staggerChildren: 0.075 } },
+              }}
+            >
+              {MAIN_TEXT.split('').map((letter, index) => (
+                <motion.span key={`${letter}-${index}`} aria-hidden="true" className="inline-block" variants={letterVariants}>
+                  {letter}
+                </motion.span>
+              ))}
+            </motion.h1>
 
-        {BOTTOM_TEXT && (
-          <motion.p
-            className="mt-5 max-w-[90vw] font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/85 sm:text-xs sm:tracking-[0.34em]"
-            initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.9, delay: 2.0, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {BOTTOM_TEXT}
-          </motion.p>
-        )}
-      </motion.div>
+            {/* RED SIGNATURE LINE */}
+            <motion.div
+              className="relative mt-6 h-[2px] w-[min(55vw,500px)] overflow-hidden rounded-full"
+              style={{ background: 'rgba(229,19,43,0.12)' }}
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.4, delay: 1.9, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background: 'linear-gradient(90deg, transparent, #e5132b, transparent)',
+                  boxShadow: '0 0 15px rgba(229,19,43,0.8)',
+                }}
+              />
+            </motion.div>
 
-      <button
-        type="button"
-        onClick={onDone}
-        className="absolute bottom-6 right-4 z-20 rounded-full border border-white/20 px-4 py-2 font-sans text-[11px] font-semibold tracking-[0.2em] text-mist transition hover:border-white/60 hover:text-bone"
-      >
-        SKIP
-      </button>
-    </motion.div>
+            {/* BOTTOM TAGLINE */}
+            <motion.p
+              className="mt-6 font-sans text-[9px] font-medium uppercase tracking-[0.35em] sm:text-[10px] sm:tracking-[0.5em]"
+              style={{ color: 'rgba(220,205,207,0.55)' }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 2.1 }}
+            >
+              {BOTTOM_TEXT}
+            </motion.p>
+          </div>
+        </>
+      )}
+    </div>
   );
 }

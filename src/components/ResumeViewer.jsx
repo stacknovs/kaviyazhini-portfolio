@@ -13,20 +13,20 @@ const STORY = {
   linkedin: 'https://www.linkedin.com/in/kaviyazhini-m/',
   github: 'https://github.com/stacknovs',
   education: [
-    { school: 'DreamZone Institute', place: '', period: '2023–2024', degree: 'Diploma in Fashion Designing' },
-    { school: 'Velalar College for Women', place: '', period: '', degree: 'Bachelor of Commerce (B.Com – Cooperation)' },
+    { school: 'DreamZone Institute', place: '', period: '2023 – 2024', degree: 'Diploma in Fashion Designing' },
+    { school: 'Vellalar College for Women', place: '', period: '2020 – 2023', degree: 'Bachelor of Commerce (B.Com – Co-operation)' },
   ],
   experience: [
     {
-      company: 'Freelance (Work from Home)',
+      company: 'Freelance (Self Employed)',
       role: 'Fashion Designer',
       period: 'DEC 2025 - PRESENT',
       points: [
-        'Attend bridal customers and understand their design requirements.',
-        'Handle customer orders and coordinate order details.',
-        'Manage and coordinate Aari workers.',
-        'Explain design details and order specifications to master tailors.',
-        'Coordinate the execution of bridal orders to ensure designs are completed as required.',
+        'Create customized bridal and traditional wear designs based on individual customer preferences and requirements.',
+        'Design detailed pencil sketches, artistic illustrations, and creative concepts for personalized fashion projects.',
+        'Execute premium Aari embroidery designs, fabric painting, and customized Mehendi patterns.',
+        'Manage freelance projects independently, from initial design consultation to final execution.',
+        'Coordinate with Aari artisans and master tailors to ensure quality, design accuracy, and timely delivery.',
       ],
     },
     {
@@ -34,25 +34,25 @@ const STORY = {
       role: 'Fashion Designer',
       period: 'SEP 2024 - NOV 2025',
       points: [
-        'Attended bridal customers and understood their design requirements.',
-        'Handled customer orders and coordinated order details.',
-        'Managed and coordinated Aari workers.',
-        'Explained design details and order specifications to master tailors.',
-        'Coordinated the execution of bridal orders to ensure designs were completed as required.',
+        'Consulted with bridal customers to understand their design preferences and customized requirements.',
+        'Managed customer orders and coordinated design details to ensure accurate execution.',
+        'Supervised and coordinated Aari workers to maintain workflow and embroidery quality.',
+        'Communicated design specifications and garment details to master tailors for accurate construction.',
+        'Coordinated bridal order execution to ensure timely completion according to customer expectations.'
       ],
     },
   ],
-  projects: [
+    projects: [
     {
       title: 'Cinnamon – A Traditional Wear Collection',
       year: '2024–2025',
-      detail: 'Traditional wear inspired by cinnamon stick colours & mandala art · Aari work, fabric painting',
+      detail: 'Traditional wear inspired by cinnamon-stick colours and mandala art, featuring Aari work and fabric painting.',
     },
     {
-      title: 'Freelance Works',
+      title: 'Freelance Creative Works',
       year: '2025–2026',
-      detail: 'Creative work done as a freelancer',
-      points: ['Art works', 'Dress art and dress designing', 'Aari work', 'Embroidery work', 'Pencil art'],
+      detail: 'Independent design and handcraft work, done from home.',
+      points: ['Art work', 'Dress art & design', 'Aari work', 'Embroidery work', 'Pencil art'],
     },
   ],
   skills: [
@@ -89,9 +89,9 @@ export default function ResumeSection({ onView }) {
         </motion.div>
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
+          <p className="font-serif text-3xl italic leading-tight text-bone">My journey, on one page.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            Education, training, bridal boutique experience, projects and skills — view it here or take a copy with you.
+            My training, bridal boutique experience, freelance work and skills, on one page. View it here or download a copy.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Magnetic className="w-full">
@@ -217,15 +217,15 @@ export function ResumeSheet() {
               </div>
               <p className="text-xs text-mist">{p.detail}</p>
               {p.points && (
-                <ul className="mt-2 space-y-1.5">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex gap-2 text-xs leading-relaxed text-mist">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              )}
+  <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
+    {p.points.map((pt) => (
+      <li key={pt} className="flex gap-2 text-xs leading-relaxed text-mist">
+        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+        {pt}
+      </li>
+    ))}
+  </ul>
+)}
             </div>
           ))}
         </div>

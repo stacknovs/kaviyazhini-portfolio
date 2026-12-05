@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
 import { useDesktop, useReducedMotionPref } from '../hooks/useMedia';
 import { EASE, RevealText } from './fx';
 import { PosterBackdrop } from './Poster';
@@ -20,7 +20,7 @@ const COLLECTION = {
   title: 'CINNAMON',
   subtitle: 'A Traditional Wear Collection',
   intro:
-    'Inspired by the warm, earthy shades of cinnamon sticks and the intricate beauty of mandala art. Told here in five chapters.',
+    'Warm, earthy cinnamon tones meet the fine detail of mandala art. A three-piece traditional outfit where Aari work and fabric painting take centre stage. Explore it in five chapters.',
   designType: 'Traditional Wear',
   components: [
     'Crop blouse with sweetheart neckline',
@@ -92,7 +92,7 @@ function Intro() {
       <RevealText as="h2" text={COLLECTION.title} className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
       <p className="mt-3 text-sm font-semibold uppercase tracking-[0.28em] text-bone/80">{COLLECTION.subtitle}</p>
       <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">{COLLECTION.intro}</p>
-      <p className="mt-6 hidden text-xs tracking-[0.24em] text-smoke lg:block">SCROLL TO BROWSE →</p>
+      <p className="mt-6 hidden text-xs tracking-[0.24em] text-smoke lg:block">SCROLL TO EXPLORE →</p>
     </div>
   );
 }
@@ -185,8 +185,7 @@ function PinnedCollection() {
   }, [distMV]);
 
   const { scrollYProgress } = useScroll({ target: wrap, offset: ['start start', 'end end'] });
-  const raw = useTransform([scrollYProgress, distMV], ([p, d]) => -p * d);
-  const x = useSpring(raw, { stiffness: 120, damping: 30, mass: 0.4 });
+  const x = useTransform([scrollYProgress, distMV], ([p, d]) => -p * d);
   const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
@@ -213,7 +212,7 @@ function PinnedCollection() {
 
 function RailCollection() {
   return (
-    <div className="py-6">
+    <div className="overflow-x-clip py-6">
       <div className="gutter mb-6">
         <Intro />
       </div>

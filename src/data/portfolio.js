@@ -11,8 +11,9 @@ export const profile = {
   firstName: 'KAVIYAZHINI',
   role: 'Fashion Designer',
   resumePdf: `${A}Kaviyazhini_Resume.pdf`,
-  portrait: {
-    src: `${A}pic.png`,
-    alt: 'Portrait of Kaviyazhini',
+    portrait: {
+    src: `${A}pic-1100.webp`,
+    srcSet: `${A}pic-600.webp 600w, ${A}pic-1100.webp 1100w`,
+    alt: 'Kaviyazhini M, fashion designer from Tamil Nadu',
   },
 };

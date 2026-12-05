@@ -16,7 +16,7 @@ const jade = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8'
 /* ------------------------------------------------------------------ */
 const PICKS = [
   { label: 'Signature project', title: 'Cinnamon Collection', detail: 'Traditional wear • Mandala art inspired', palette: amber },
-  { label: 'Work experience', title: 'Lans Bridal Couture', detail: 'Fashion Designer • 1 Year', palette: crimson },
+  { label: 'Work experience', title: 'Lans Bridal Couture', detail: 'Fashion Designer • 2+ Year', palette: crimson },
   { label: 'Professional training', title: 'Fashion Design Diploma', detail: 'DreamZone Institute • 2023–2024', palette: violet },
   { label: 'Signature craft', title: 'Aari Work', detail: 'Cinnamon blouse sleeves • Bridal orders', palette: jade },
   { label: 'Art on fabric', title: 'Fabric Painting', detail: 'Mandala-inspired shawl', palette: ocean },

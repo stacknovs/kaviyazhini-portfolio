@@ -34,9 +34,10 @@ export function SmoothScrollProvider({ children }) {
         }
         else {
             const top = typeof el === 'number' ? el : el.getBoundingClientRect().top + window.scrollY + offset;
-            window.scrollTo({ top, behavior: opts.immediate ? 'auto' : 'smooth' });
+            // Respect "reduce motion": jump instead of animating.
+            window.scrollTo({ top, behavior: opts.immediate || reduced ? 'auto' : 'smooth' });
         }
-    }, []);
+    }, [reduced]);
     const lock = useCallback(() => {
         locks.current += 1;
         lenisRef.current?.stop();

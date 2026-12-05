@@ -9,7 +9,7 @@ import { SeriesMark } from './Poster';
 /* Leave a value as '' to hide that button.                           */
 /* ------------------------------------------------------------------ */
 const CONTACT = {
-  name: 'KAVIYAZHINI',
+  name: 'KAVIYAZHINI M',
   role: 'Fashion Designer',
   location: 'Coimbatore, Tamil Nadu, India',
   //intro: "Available for freelance work: bridal wear, traditional outfits or a custom design. Let's bring your idea to life.",

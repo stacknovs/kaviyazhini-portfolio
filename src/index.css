@@ -24,6 +24,7 @@ html {
   position: relative;
   background: var(--color-ink);
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 html.lenis,
@@ -44,7 +45,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
@@ -150,5 +151,17 @@ a:focus-visible {
   }
   .light-streak {
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .glass {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .grain {
+    inset: 0;
+    animation: none;
+    opacity: 0.04;
   }
 }

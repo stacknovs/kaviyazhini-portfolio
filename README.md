@@ -26,7 +26,7 @@ npm run preview  # preview the production build
 | Services | `src/components/Achievements.jsx` → `SERVICES` |
 | Contact links | `src/components/FinalCTA.jsx` → `CONTACT` |
 | Intro text | `src/components/OpeningSequence.jsx` |
-| Photo and resume | `public/assets/pic.png`, `public/assets/Kaviyazhini_Resume.pdf` (paths in `src/data/portfolio.js`) |
+| Photo and resume | `public/assets/pic-1100.webp`, `public/assets/pic-600.webp`, `public/assets/Kaviyazhini_Resume.pdf` (paths in `src/data/portfolio.js`) |
 
 ## Deploy (GitHub Pages)
 
