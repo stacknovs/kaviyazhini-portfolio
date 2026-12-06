@@ -5,26 +5,26 @@ import { PosterBackdrop } from './Poster';
 import { RailButtons } from './Rail';
 
 /* Card colour palettes */
-const crimson = { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' };
-const amber = { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' };
-const ocean = { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' };
-const violet = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' };
-const jade = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
+const pearl = { from: '#161616', via: '#3a3936', to: '#080808', accent: '#f2eee6' };
+const graphite = { from: '#111111', via: '#2c2c2b', to: '#070707', accent: '#d9d4c9' };
+const ash = { from: '#141414', via: '#4a4843', to: '#080808', accent: '#e8e3d8' };
+const slate = { from: '#0f0f10', via: '#33332f', to: '#060606', accent: '#bfb9ac' };
+const onyx = { from: '#0c0c0c', via: '#262626', to: '#050505', accent: '#cfc9bc' };
 
 /* ------------------------------------------------------------------ */
 /* TOP 10 CONTENT — edit label / title / detail to change the cards.  */
 /* ------------------------------------------------------------------ */
 const PICKS = [
-  { label: 'Signature project', title: 'Cinnamon Collection', detail: 'Traditional wear • Mandala art inspired', palette: amber },
-  { label: 'Work experience', title: 'Lans Bridal Couture', detail: 'Fashion Designer • 2+ Year', palette: crimson },
-  { label: 'Professional training', title: 'Fashion Design Diploma', detail: 'DreamZone Institute • 2023–2024', palette: violet },
-  { label: 'Signature craft', title: 'Aari Work', detail: 'Cinnamon blouse sleeves • Bridal orders', palette: jade },
-  { label: 'Art on fabric', title: 'Fabric Painting', detail: 'Mandala-inspired shawl', palette: ocean },
-  { label: 'Core skill', title: 'Garment Draping', detail: 'Also an area of interest', palette: amber },
-  { label: 'Specialisation', title: 'Bridal Wear', detail: 'From customer brief to finished outfit', palette: crimson },
-  { label: 'Design inspiration', title: 'Mandala Art', detail: 'The idea behind Cinnamon', palette: violet },
-  { label: 'Beyond fashion', title: 'Mehndi Art', detail: 'Portrait drawing • Nail art', palette: jade },
-  { label: 'Styling', title: 'Outfit Styling', detail: 'Jewellery selection & making • Basic makeup', palette: ocean },
+  { label: 'Signature project', title: 'Cinnamon Collection', detail: 'Traditional wear • Mandala art inspired', palette: graphite },
+  { label: 'Work experience', title: 'Lans Bridal Couture', detail: 'Fashion Designer • 2+ Year', palette: pearl },
+  { label: 'Professional training', title: 'Fashion Design Diploma', detail: 'DreamZone Institute • 2023–2024', palette: slate },
+  { label: 'Signature craft', title: 'Aari Work', detail: 'Cinnamon blouse sleeves • Bridal orders', palette: onyx },
+  { label: 'Art on fabric', title: 'Fabric Painting', detail: 'Mandala-inspired shawl', palette: ash },
+  { label: 'Core skill', title: 'Garment Draping', detail: 'Also an area of interest', palette: graphite },
+  { label: 'Specialisation', title: 'Bridal Wear', detail: 'From customer brief to finished outfit', palette: pearl },
+  { label: 'Design inspiration', title: 'Mandala Art', detail: 'The idea behind Cinnamon', palette: slate },
+  { label: 'Beyond fashion', title: 'Mehndi Art', detail: 'Portrait drawing • Nail art', palette: onyx },
+  { label: 'Styling', title: 'Outfit Styling', detail: 'Jewellery selection & making • Basic makeup', palette: ash },
 ];
 
 export default function TopPicks() {
@@ -45,7 +45,7 @@ export default function TopPicks() {
             >
               <span
                 aria-hidden
-                className="text-outline -mr-6 select-none font-display leading-[0.78] transition duration-500 group-hover:[-webkit-text-stroke-color:rgba(255,61,90,0.85)] sm:-mr-8"
+                className="text-outline -mr-6 select-none font-display leading-[0.78] transition duration-500 group-hover:[-webkit-text-stroke-color:rgba(242,238,230,0.85)] sm:-mr-8"
                 style={{ fontSize: i === 9 ? 'clamp(9rem, 22vw, 15rem)' : 'clamp(11rem, 26vw, 19rem)', letterSpacing: i === 9 ? '-0.06em' : 0 }}
               >
                 {i + 1}

@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #07070a;
-  --color-ink-2: #0e0e13;
-  --color-ink-3: #16161d;
-  --color-crimson: #e5132b;
-  --color-crimson-2: #ff3d5a;
+  --color-ink: #060606;
+  --color-ink-2: #0e0e0e;
+  --color-ink-3: #171717;
+  --color-pearl-2: #cfc9bc;
+  --color-pearl: #f2eee6;
   --color-bone: #f4f1ec;
-  --color-mist: #a7a6ad;
-  --color-smoke: #6d6c75;
+  --color-mist: #a8a6a1;
+  --color-smoke: #6f6d69;
   --font-display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -50,8 +50,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-crimson);
-  color: white;
+  background: var(--color-pearl);
+  color: var(--color-ink);
 }
 
 .gutter {
@@ -111,7 +111,7 @@ body {
 .focus-ring:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--color-crimson-2);
+  outline: 2px solid var(--color-pearl);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -119,7 +119,7 @@ a:focus-visible {
 .light-streak {
   position: absolute;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 90, 110, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(242, 238, 230, 0.9), transparent);
   filter: blur(0.4px);
   animation: streak 7s var(--ease-cine) infinite;
   opacity: 0;
@@ -135,7 +135,7 @@ a:focus-visible {
   to { background-position: 200% center; }
 }
 .shimmer-text {
-  background: linear-gradient(90deg, #f4f1ec 0%, #f4f1ec 40%, #ff8a9a 50%, #f4f1ec 60%, #f4f1ec 100%);
+  background: linear-gradient(90deg, #cfc9bc 0%, #cfc9bc 40%, #ffffff 50%, #cfc9bc 60%, #cfc9bc 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

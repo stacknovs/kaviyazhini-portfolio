@@ -57,10 +57,10 @@ export function RevealText({ text, className = '', delay = 0, as = 'span' }) {
 }
 /** Small kicker + big title used at the top of every section. */
 export function SectionHeading({ kicker, title, aside }) {
-    return (_jsxs("div", { className: "gutter mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-9", children: [_jsxs("div", { children: [_jsxs(motion.div, { initial: { opacity: 0, x: -16 }, whileInView: { opacity: 1, x: 0 }, viewport: { once: true }, transition: { duration: 0.7, ease: EASE }, className: "mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2", children: [_jsx("span", { className: "h-px w-8 bg-crimson-2" }), kicker] }), _jsx(RevealText, { as: "h2", text: title, className: "font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone" })] }), aside] }));
+    return (_jsxs("div", { className: "gutter mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-9", children: [_jsxs("div", { children: [_jsxs(motion.div, { initial: { opacity: 0, x: -16 }, whileInView: { opacity: 1, x: 0 }, viewport: { once: true }, transition: { duration: 0.7, ease: EASE }, className: "mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-pearl", children: [_jsx("span", { className: "h-px w-8 bg-pearl" }), kicker] }), _jsx(RevealText, { as: "h2", text: title, className: "font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone" })] }), aside] }));
 }
 /** Lightweight drifting dust particles on a canvas — pauses when off screen. */
-export function Particles({ count = 46, color = '255,90,110', className = '' }) {
+export function Particles({ count = 46, color = '242,238,230', className = '' }) {
     const ref = useRef(null);
     const reduced = useReducedMotionPref();
     useEffect(() => {

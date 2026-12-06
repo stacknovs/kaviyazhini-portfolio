@@ -5,11 +5,11 @@ import { EASE, RevealText } from './fx';
 import { PosterBackdrop } from './Poster';
 
 /* Card colour palettes */
-const crimson = { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' };
-const amber = { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' };
-const ocean = { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' };
-const violet = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' };
-const jade = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
+const pearl = { from: '#161616', via: '#3a3936', to: '#080808', accent: '#f2eee6' };
+const graphite = { from: '#111111', via: '#2c2c2b', to: '#070707', accent: '#d9d4c9' };
+const ash = { from: '#141414', via: '#4a4843', to: '#080808', accent: '#e8e3d8' };
+const slate = { from: '#0f0f10', via: '#33332f', to: '#060606', accent: '#bfb9ac' };
+const onyx = { from: '#0c0c0c', via: '#262626', to: '#050505', accent: '#cfc9bc' };
 
 /* ------------------------------------------------------------------ */
 /* COLLECTION CONTENT — one project (Cinnamon) told in chapters.      */
@@ -36,7 +36,7 @@ const CHAPTERS = [
     title: 'The Inspiration',
     body: 'Inspired by the warm, earthy shades of cinnamon sticks and the intricate beauty of mandala art, the outfit reflects elegance, creativity and cultural aesthetics.',
     tags: ['Cinnamon colours', 'Mandala art'],
-    palette: amber,
+    palette: graphite,
     image: '',
   },
   {
@@ -44,7 +44,7 @@ const CHAPTERS = [
     title: 'The Blouse',
     body: 'The crop blouse features a sweetheart neckline and elbow-length sleeves embellished with Aari work.',
     tags: ['Sweetheart neckline', 'Elbow-length sleeves', 'Aari work'],
-    palette: crimson,
+    palette: pearl,
     image: '',
   },
   {
@@ -52,7 +52,7 @@ const CHAPTERS = [
     title: 'The Shawl',
     body: 'The shawl is decorated with mandala-inspired fabric painting.',
     tags: ['Fabric painting', 'Mandala art'],
-    palette: violet,
+    palette: slate,
     image: '',
   },
   {
@@ -60,7 +60,7 @@ const CHAPTERS = [
     title: 'The Skirt',
     body: 'The skirt is kept plain to balance the overall look and highlight the artistic detailing.',
     tags: ['Plain skirt', 'Balanced look'],
-    palette: jade,
+    palette: onyx,
     image: '',
   },
   {
@@ -68,7 +68,7 @@ const CHAPTERS = [
     title: 'The Concept',
     body: 'Traditional elegance with artistic fabric detailing. Cinnamon-inspired colours combined with mandala artwork create a distinctive traditional look.',
     tags: ['Traditional wear', 'Artistic detailing'],
-    palette: ocean,
+    palette: ash,
     image: '',
   },
 ];
@@ -86,8 +86,8 @@ export default function Originals() {
 function Intro() {
   return (
     <div className="flex w-full shrink-0 flex-col justify-center lg:w-[34vw]">
-      <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
-        <span className="h-px w-8 bg-crimson-2" /> {COLLECTION.kicker}
+      <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-pearl">
+        <span className="h-px w-8 bg-pearl" /> {COLLECTION.kicker}
       </p>
       <RevealText as="h2" text={COLLECTION.title} className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
       <p className="mt-3 text-sm font-semibold uppercase tracking-[0.28em] text-bone/80">{COLLECTION.subtitle}</p>
@@ -146,13 +146,13 @@ function ChapterCard({ chapter, index }) {
 function Summary() {
   return (
     <div className="flex aspect-[3/4] w-[78vw] shrink-0 snap-start flex-col justify-center gap-5 rounded-2xl border border-dashed border-white/15 p-6 sm:w-[46vw] lg:aspect-auto lg:h-[66vh] lg:w-[26vw]">
-      <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-crimson-2">The Outfit</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-pearl">The Outfit</p>
       <p className="font-display text-4xl leading-none tracking-wide text-bone">Design Type: {COLLECTION.designType}</p>
       <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-smoke">Outfit components</p>
       <ul className="space-y-3">
         {COLLECTION.components.map((c) => (
           <li key={c} className="flex items-start gap-3 text-sm text-bone/85">
-            <span className="text-crimson-2">✓</span>
+            <span className="text-pearl">✓</span>
             {c}
           </li>
         ))}
@@ -191,7 +191,7 @@ function PinnedCollection() {
   return (
     <div ref={wrap} style={{ height: `calc(100vh + ${dist}px)` }} className="relative">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_60%_at_70%_50%,rgba(229,19,43,0.10),transparent_70%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_60%_at_70%_50%,rgba(242,238,230,0.04),transparent_70%)]" />
         <motion.div ref={track} style={{ x }} className="gutter relative flex items-center gap-8 pr-[12vw]" data-cursor="drag">
           <Intro />
           {CHAPTERS.map((c, i) => (
@@ -202,7 +202,7 @@ function PinnedCollection() {
         <div className="gutter absolute inset-x-0 bottom-8 flex items-center gap-4">
           <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">CINNAMON</span>
           <div className="h-[2px] flex-1 overflow-hidden rounded bg-white/10">
-            <motion.div className="h-full origin-left bg-crimson" style={{ scaleX: bar }} />
+            <motion.div className="h-full origin-left bg-pearl" style={{ scaleX: bar }} />
           </div>
         </div>
       </div>

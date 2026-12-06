@@ -99,33 +99,33 @@ export default function OpeningSequence({ onReveal, onDone }) {
       aria-modal="true"
       aria-label="Kaviyazhini portfolio introduction"
     >
-      {/* BACKGROUND CRIMSON ATMOSPHERE (static, no animation) */}
+      {/* BACKGROUND PEARL ATMOSPHERE (static, no animation) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 48%, rgba(130,0,22,0.24) 0%, rgba(55,0,10,0.12) 35%, transparent 72%)',
+            'radial-gradient(ellipse at 50% 48%, rgba(242,238,230,0.07) 0%, rgba(242,238,230,0.03) 35%, transparent 72%)',
         }}
       />
 
-      {/* SECONDARY RED GLOW (static) */}
+      {/* SECONDARY PEARL GLOW (static) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 h-40 w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: 'radial-gradient(ellipse, rgba(180,0,30,0.13), transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse, rgba(242,238,230,0.05), transparent 70%)' }}
       />
 
       {ready && (
         <>
-          {/* CINEMATIC RED LIGHT BEAM */}
+          {/* CINEMATIC PEARL LIGHT BEAM */}
           <motion.div
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-1/2 h-[2px] w-full"
             style={{
               background:
-                'linear-gradient(90deg, transparent 0%, rgba(229,19,43,0.15) 25%, #e5132b 50%, rgba(229,19,43,0.15) 75%, transparent 100%)',
-              boxShadow: '0 0 24px rgba(229,19,43,0.75)',
+                'linear-gradient(90deg, transparent 0%, rgba(242,238,230,0.15) 25%, #f2eee6 50%, rgba(242,238,230,0.15) 75%, transparent 100%)',
+              boxShadow: '0 0 24px rgba(242,238,230,0.5)',
               transformOrigin: 'center',
             }}
             initial={{ scaleX: 0, opacity: 0 }}
@@ -147,7 +147,7 @@ export default function OpeningSequence({ onReveal, onDone }) {
             {/* TOP BRAND NAME */}
             <motion.p
               className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.65em] sm:text-base sm:tracking-[0.85em]"
-              style={{ color: '#c5aeb1' }}
+              style={{ color: '#b9b5ac' }}
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
@@ -177,7 +177,7 @@ export default function OpeningSequence({ onReveal, onDone }) {
             {/* RED SIGNATURE LINE */}
             <motion.div
               className="relative mt-6 h-[2px] w-[min(55vw,500px)] overflow-hidden rounded-full"
-              style={{ background: 'rgba(229,19,43,0.12)' }}
+              style={{ background: 'rgba(242,238,230,0.12)' }}
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.4, delay: 1.9, ease: [0.22, 1, 0.36, 1] }}
@@ -185,8 +185,8 @@ export default function OpeningSequence({ onReveal, onDone }) {
               <div
                 className="absolute inset-0 rounded-full"
                 style={{
-                  background: 'linear-gradient(90deg, transparent, #e5132b, transparent)',
-                  boxShadow: '0 0 15px rgba(229,19,43,0.8)',
+                  background: 'linear-gradient(90deg, transparent, #f2eee6, transparent)',
+                  boxShadow: '0 0 15px rgba(242,238,230,0.5)',
                 }}
               />
             </motion.div>
@@ -194,7 +194,7 @@ export default function OpeningSequence({ onReveal, onDone }) {
             {/* BOTTOM TAGLINE */}
             <motion.p
               className="mt-6 font-sans text-[9px] font-medium uppercase tracking-[0.35em] sm:text-[10px] sm:tracking-[0.5em]"
-              style={{ color: 'rgba(220,205,207,0.55)' }}
+              style={{ color: 'rgba(220,216,208,0.55)' }}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 2.1 }}

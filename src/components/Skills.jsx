@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { EASE, SectionHeading } from './fx';
 
-const HUES = ['#ff3d5a', '#4cc9ff', '#46e3a8', '#ffb547', '#b98bff'];
+const HUES = ['#f2eee6', '#d9d4c9', '#e8e3d8', '#bfb9ac', '#cfc9bc'];
 
 /* ------------------------------------------------------------------ */
 /* SKILLS CONTENT — only the skills from Kaviyazhini's details.       */

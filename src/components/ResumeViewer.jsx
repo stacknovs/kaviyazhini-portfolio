@@ -149,13 +149,13 @@ function CollapsibleSheet() {
 }
 
 function H({ children }) {
-  return <h4 className="mb-3 mt-7 border-b border-white/10 pb-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2 first:mt-0">{children}</h4>;
+  return <h4 className="mb-3 mt-7 border-b border-white/10 pb-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-pearl first:mt-0">{children}</h4>;
 }
 
 export function ResumeSheet() {
   return (
-    <article className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#121218,#0c0c11)] p-6 ring-1 ring-white/10 sm:p-10">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-crimson-2/70 to-transparent" />
+    <article className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#141414,#0c0c0c)] p-6 ring-1 ring-white/10 sm:p-10">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pearl/70 to-transparent" />
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <p className="text-[10px] font-bold tracking-[0.34em] text-smoke">STARRING</p>
@@ -200,7 +200,7 @@ export function ResumeSheet() {
               <ul className="mt-2 space-y-1.5">
                 {x.points.map((p) => (
                   <li key={p} className="flex gap-2 text-xs leading-relaxed text-mist">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-pearl" />
                     {p}
                   </li>
                 ))}
@@ -220,7 +220,7 @@ export function ResumeSheet() {
   <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
     {p.points.map((pt) => (
       <li key={pt} className="flex gap-2 text-xs leading-relaxed text-mist">
-        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-pearl" />
         {pt}
       </li>
     ))}

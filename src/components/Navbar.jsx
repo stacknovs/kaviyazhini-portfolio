@@ -106,7 +106,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => go('contact')}
-            className="hidden rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-crimson-2 hover:text-crimson-2 sm:block"
+            className="hidden rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-pearl hover:text-pearl sm:block"
           >
             LET&apos;S BUILD
           </button>
@@ -142,7 +142,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.05 * i }}
                 className={`block w-full py-3 text-left font-display text-3xl tracking-wide ${
-                  isActive(l, active) ? 'text-crimson-2' : 'text-bone'
+                  isActive(l, active) ? 'text-pearl' : 'text-bone'
                 }`}
               >
                 {l.label}
@@ -164,7 +164,7 @@ function NavLink({ label, active, onClick }) {
     >
       {label}
       {active && (
-        <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-crimson" />
+        <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-pearl" />
       )}
     </button>
   );

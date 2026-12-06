@@ -22,7 +22,7 @@ export function SeriesMark({ className = '' }) {
       className={`inline-flex items-baseline font-display text-[1.45em] leading-none tracking-[0.08em] text-bone ${className}`}
       aria-label="KY"
     >
-      <span className="text-crimson">K</span>
+      <span className="text-pearl-2">K</span>
       <span>Y</span>
     </span>
   );
