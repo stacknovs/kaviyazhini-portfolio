@@ -32,7 +32,7 @@ export default function ResumeModal({ onClose }) {
         <div className="flex items-center gap-2">
           <a
             href={profile.resumePdf}
-            download="Kaviyazhini_Resume.pdf"
+            download="Kaviyazhini_M_Resume.PDF"
             className="rounded-md bg-bone px-4 py-2 text-xs font-bold text-ink"
           >
             ⤓ Download

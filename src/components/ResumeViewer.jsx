@@ -69,7 +69,7 @@ const STORY = {
     { v: '10+', k: 'Skills' },
     { v: '2', k: 'Collection' },
   ],
-  downloadName: 'Kaviyazhini_Resume.pdf',
+  downloadName: 'Kaviyazhini_M_Resume.PDF',
 };
 
 /** THE FULL STORY — a designed resume preview plus view / download actions. */

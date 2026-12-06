@@ -10,7 +10,7 @@ export const profile = {
   displayName: 'Kaviyazhini',
   firstName: 'KAVIYAZHINI',
   role: 'Fashion Designer',
-  resumePdf: `${A}Kaviyazhini_Resume.pdf`,
+  resumePdf: `${A}Kaviyazhini_M_Resume.PDF`,
     portrait: {
     src: `${A}pic-1100.webp`,
     srcSet: `${A}pic-600.webp 600w, ${A}pic-1100.webp 1100w`,
